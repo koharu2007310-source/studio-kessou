@@ -3,47 +3,380 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const works = [
+	{ id: '01', client: 'Northwind AI', tag: 'Product Film', year: '2026' },
+	{ id: '02', client: 'Pivot Cloud', tag: 'Brand Motion', year: '2025' },
+	{ id: '03', client: 'Helio Robotics', tag: 'Teaser', year: '2025' },
+	{ id: '04', client: 'Lumen Pay', tag: 'Launch Film', year: '2024' },
+];
+
+const services = [
+	{
+		title: 'Brand Film',
+		body: '事業の核を90秒に凝縮。資金調達・採用・ローンチで使える、判断を動かす一本を。',
+	},
+	{
+		title: 'Product Motion',
+		body: 'プロダクトUIの動きをデザイン。SaaSの価値を、滑らかな動線で言語化する。',
+	},
+	{
+		title: 'Pitch & Keynote',
+		body: 'IR・カンファレンス向けの映像とモーションキーノート。情報密度を保ったまま、印象を残す。',
+	},
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<!-- HERO -->
+			<section class="hero">
+				<div class="hero-inner container">
+					<span class="eyebrow">Motion / Film Studio — Est. Tokyo</span>
+					<h1 class="statement">
+						動きで、<br />
+						<span class="accent-word">ビジネス</span>を語る。
+					</h1>
+					<p class="lede">
+						Studio Kessou は、スタートアップとIT企業のための映像・モーション制作スタジオです。
+						プロダクトの価値とブランドの輪郭を、1フレーム単位で設計します。
+					</p>
+					<div class="cta-row">
+						<a class="btn btn-primary" href="/contact">Start a project →</a>
+						<a class="btn btn-ghost" href="/about">About the studio</a>
+					</div>
+				</div>
+				<div class="hero-meta container">
+					<span>SCROLL</span>
+					<span class="line"></span>
+					<span>SELECTED WORK 2024 — 2026</span>
+				</div>
+			</section>
+
+			<!-- WORK -->
+			<section class="work">
+				<div class="container">
+					<header class="section-head">
+						<span class="eyebrow">Selected Work</span>
+						<h2>動きが、意思決定を変える。</h2>
+					</header>
+					<ul class="work-grid">
+						{
+							works.map((w) => (
+								<li class="work-card">
+									<div class="thumb">
+										<span class="thumb-id">{w.id}</span>
+										<span class="thumb-play">▶</span>
+									</div>
+									<div class="meta">
+										<span class="client">{w.client}</span>
+										<span class="tag">
+											{w.tag} · {w.year}
+										</span>
+									</div>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</section>
+
+			<!-- SERVICES -->
+			<section class="services">
+				<div class="container">
+					<header class="section-head">
+						<span class="eyebrow">Services</span>
+						<h2>3つの軸で、動きを設計する。</h2>
+					</header>
+					<ol class="service-list">
+						{
+							services.map((s, i) => (
+								<li class="service">
+									<span class="num">{String(i + 1).padStart(2, '0')}</span>
+									<div>
+										<h3>{s.title}</h3>
+										<p class="muted">{s.body}</p>
+									</div>
+								</li>
+							))
+						}
+					</ol>
+				</div>
+			</section>
+
+			<!-- CTA -->
+			<section class="cta">
+				<div class="container">
+					<h2>次のローンチを、<br />映像で前進させませんか。</h2>
+					<a class="btn btn-primary" href="/contact">Contact the studio →</a>
+				</div>
+			</section>
 		</main>
 		<Footer />
+
+		<style>
+			/* ===== HERO ===== */
+			.hero {
+				position: relative;
+				padding: 7rem 0 4rem;
+				border-bottom: 1px solid var(--border);
+				overflow: hidden;
+			}
+			.hero::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background:
+					radial-gradient(
+						600px circle at 85% 20%,
+						rgba(212, 168, 44, 0.12),
+						transparent 60%
+					),
+					linear-gradient(180deg, transparent 0%, #000 100%);
+				pointer-events: none;
+			}
+			.hero-inner {
+				position: relative;
+			}
+			.statement {
+				margin: 1.2rem 0 1.5rem;
+				font-weight: 900;
+			}
+			.accent-word {
+				color: var(--accent);
+			}
+			.lede {
+				max-width: 640px;
+				font-size: 1.05rem;
+				color: rgba(255, 255, 255, 0.78);
+				line-height: 1.75;
+			}
+			.cta-row {
+				display: flex;
+				gap: 0.75rem;
+				margin-top: 2rem;
+				flex-wrap: wrap;
+			}
+			.hero-meta {
+				position: relative;
+				display: flex;
+				align-items: center;
+				gap: 1rem;
+				margin-top: 5rem;
+				font-size: 0.72rem;
+				letter-spacing: 0.22em;
+				text-transform: uppercase;
+				color: var(--muted);
+			}
+			.hero-meta .line {
+				flex: 1;
+				height: 1px;
+				background: var(--border);
+			}
+
+			/* ===== BUTTONS ===== */
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.4rem;
+				padding: 0.85rem 1.25rem;
+				font-size: 0.82rem;
+				font-weight: 600;
+				letter-spacing: 0.16em;
+				text-transform: uppercase;
+				border: 1px solid var(--fg);
+				transition: all 0.2s ease;
+			}
+			.btn-primary {
+				background: var(--accent);
+				border-color: var(--accent);
+				color: #000;
+			}
+			.btn-primary:hover {
+				background: #fff;
+				border-color: #fff;
+				color: #000;
+			}
+			.btn-ghost {
+				background: transparent;
+				color: var(--fg);
+			}
+			.btn-ghost:hover {
+				background: var(--fg);
+				color: #000;
+			}
+
+			/* ===== SECTION HEAD ===== */
+			.section-head {
+				display: flex;
+				flex-direction: column;
+				gap: 0.6rem;
+				margin-bottom: 2.5rem;
+			}
+
+			/* ===== WORK GRID ===== */
+			.work {
+				padding: 6rem 0;
+				border-bottom: 1px solid var(--border);
+			}
+			.work-grid {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 2rem;
+			}
+			.work-card {
+				cursor: pointer;
+				transition: transform 0.3s ease;
+			}
+			.work-card:hover {
+				transform: translateY(-4px);
+			}
+			.thumb {
+				position: relative;
+				aspect-ratio: 16 / 9;
+				background:
+					linear-gradient(135deg, #111 0%, #000 100%);
+				border: 1px solid var(--border);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				overflow: hidden;
+			}
+			.thumb::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: radial-gradient(
+					400px circle at 50% 50%,
+					rgba(212, 168, 44, 0.08),
+					transparent 70%
+				);
+				transition: opacity 0.3s ease;
+			}
+			.work-card:hover .thumb {
+				border-color: var(--accent);
+			}
+			.thumb-id {
+				position: absolute;
+				top: 1rem;
+				left: 1rem;
+				font-size: 0.72rem;
+				letter-spacing: 0.2em;
+				color: var(--muted);
+			}
+			.thumb-play {
+				font-size: 2rem;
+				color: var(--fg);
+				opacity: 0.4;
+				transition: all 0.25s ease;
+			}
+			.work-card:hover .thumb-play {
+				color: var(--accent);
+				opacity: 1;
+				transform: scale(1.15);
+			}
+			.meta {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				margin-top: 1rem;
+				gap: 1rem;
+			}
+			.client {
+				font-size: 1.05rem;
+				font-weight: 700;
+				letter-spacing: -0.01em;
+			}
+			.tag {
+				font-size: 0.72rem;
+				letter-spacing: 0.18em;
+				text-transform: uppercase;
+				color: var(--muted);
+			}
+
+			/* ===== SERVICES ===== */
+			.services {
+				padding: 6rem 0;
+				border-bottom: 1px solid var(--border);
+			}
+			.service-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: flex;
+				flex-direction: column;
+			}
+			.service {
+				display: grid;
+				grid-template-columns: 80px 1fr;
+				gap: 2rem;
+				align-items: start;
+				padding: 2rem 0;
+				border-top: 1px solid var(--border);
+			}
+			.service:last-child {
+				border-bottom: 1px solid var(--border);
+			}
+			.service .num {
+				font-size: 0.82rem;
+				letter-spacing: 0.22em;
+				color: var(--accent);
+				font-weight: 600;
+				padding-top: 0.5rem;
+			}
+			.service h3 {
+				font-size: 1.75rem;
+				margin-bottom: 0.5rem;
+			}
+			.service p {
+				font-size: 1rem;
+				max-width: 60ch;
+			}
+
+			/* ===== CTA ===== */
+			.cta {
+				padding: 8rem 0;
+				text-align: center;
+			}
+			.cta h2 {
+				margin-bottom: 2rem;
+			}
+
+			@media (max-width: 720px) {
+				.hero {
+					padding: 4rem 0 3rem;
+				}
+				.hero-meta {
+					margin-top: 3rem;
+				}
+				.work,
+				.services {
+					padding: 4rem 0;
+				}
+				.work-grid {
+					grid-template-columns: 1fr;
+					gap: 1.5rem;
+				}
+				.service {
+					grid-template-columns: 60px 1fr;
+					gap: 1rem;
+				}
+				.service h3 {
+					font-size: 1.4rem;
+				}
+				.cta {
+					padding: 5rem 0;
+				}
+			}
+		</style>
 	</body>
 </html>
