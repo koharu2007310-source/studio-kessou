@@ -1,0 +1,322 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead
+			title={`Contact — ${SITE_TITLE}`}
+			description="Studio Kessou へのお問い合わせ。Brand Film / Product Motion / Pitch & Keynote のご相談はこちらから。"
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<!-- HERO -->
+			<section class="hero">
+				<div class="hero-inner container">
+					<span class="eyebrow">Contact</span>
+					<h1 class="statement">
+						動きを、<br />
+						<span class="accent-word">プロジェクト</span>に。
+					</h1>
+					<p class="lede">
+						お問い合わせは、下のフォームからお気軽に。<br />
+						担当者から直接ご返信します。
+					</p>
+				</div>
+			</section>
+
+			<!-- FORM -->
+			<section class="form-section">
+				<div class="container">
+					<form class="contact-form" novalidate>
+						<div class="field">
+							<label for="name">
+								<span class="label-text">お名前</span>
+								<span class="label-num">01</span>
+							</label>
+							<input id="name" name="name" type="text" placeholder="山田 太郎" autocomplete="name" />
+						</div>
+
+						<div class="field">
+							<label for="company">
+								<span class="label-text">会社名</span>
+								<span class="label-num">02</span>
+							</label>
+							<input
+								id="company"
+								name="company"
+								type="text"
+								placeholder="Studio Kessou Inc."
+								autocomplete="organization"
+							/>
+						</div>
+
+						<div class="field">
+							<label for="email">
+								<span class="label-text">メールアドレス</span>
+								<span class="label-num">03</span>
+							</label>
+							<input
+								id="email"
+								name="email"
+								type="email"
+								placeholder="you@company.com"
+								autocomplete="email"
+							/>
+						</div>
+
+						<div class="field">
+							<label for="subject">
+								<span class="label-text">用件</span>
+								<span class="label-num">04</span>
+							</label>
+							<div class="select-wrap">
+								<select id="subject" name="subject">
+									<option value="brand-film">Brand Film</option>
+									<option value="product-motion">Product Motion</option>
+									<option value="pitch-keynote">Pitch &amp; Keynote</option>
+									<option value="other">その他</option>
+								</select>
+								<span class="select-caret">▾</span>
+							</div>
+						</div>
+
+						<div class="field">
+							<label for="message">
+								<span class="label-text">メッセージ</span>
+								<span class="label-num">05</span>
+							</label>
+							<textarea
+								id="message"
+								name="message"
+								rows="6"
+								placeholder="プロジェクトの概要、想定スケジュール、参考になる映像などをご記入ください。"
+							></textarea>
+						</div>
+
+						<div class="submit-row">
+							<button type="submit" class="btn-submit">
+								<span>送信する</span>
+								<span class="arrow">→</span>
+							</button>
+							<p class="note">
+								<span class="dot"></span>
+								平日 24時間以内にご返信します。
+							</p>
+						</div>
+					</form>
+				</div>
+			</section>
+		</main>
+		<Footer />
+
+		<style>
+			/* ===== HERO ===== */
+			.hero {
+				position: relative;
+				padding: 7rem 0 4rem;
+				border-bottom: 1px solid var(--border);
+				overflow: hidden;
+			}
+			.hero::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background:
+					radial-gradient(
+						600px circle at 15% 20%,
+						rgba(212, 168, 44, 0.12),
+						transparent 60%
+					),
+					linear-gradient(180deg, transparent 0%, #000 100%);
+				pointer-events: none;
+			}
+			.hero-inner {
+				position: relative;
+			}
+			.statement {
+				margin: 1.2rem 0 1.5rem;
+				font-weight: 900;
+			}
+			.accent-word {
+				color: var(--accent);
+			}
+			.lede {
+				max-width: 640px;
+				font-size: 1.05rem;
+				color: rgba(255, 255, 255, 0.78);
+				line-height: 1.75;
+			}
+
+			/* ===== FORM SECTION ===== */
+			.form-section {
+				padding: 5rem 0 8rem;
+			}
+			.contact-form {
+				max-width: 760px;
+				margin: 0 auto;
+				display: flex;
+				flex-direction: column;
+			}
+			.field {
+				display: flex;
+				flex-direction: column;
+				padding: 1.75rem 0;
+				border-top: 1px solid var(--border);
+			}
+			.field:last-of-type {
+				border-bottom: 1px solid var(--border);
+			}
+			.field label {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				margin-bottom: 0.9rem;
+			}
+			.label-text {
+				font-size: 0.95rem;
+				font-weight: 700;
+				letter-spacing: -0.01em;
+				color: var(--fg);
+			}
+			.label-num {
+				font-size: 0.72rem;
+				letter-spacing: 0.22em;
+				color: var(--accent);
+				font-weight: 600;
+			}
+
+			.field input,
+			.field textarea,
+			.field select {
+				width: 100%;
+				background: transparent;
+				border: none;
+				border-bottom: 1px solid var(--border-strong);
+				padding: 0.6rem 0;
+				color: var(--fg);
+				font: inherit;
+				font-size: 1.05rem;
+				line-height: 1.6;
+				outline: none;
+				transition: border-color 0.2s ease;
+				border-radius: 0;
+			}
+			.field textarea {
+				resize: vertical;
+				min-height: 140px;
+			}
+			.field input::placeholder,
+			.field textarea::placeholder {
+				color: rgba(255, 255, 255, 0.32);
+			}
+			.field input:focus,
+			.field textarea:focus,
+			.field select:focus {
+				border-color: var(--accent);
+			}
+
+			.select-wrap {
+				position: relative;
+			}
+			.select-wrap select {
+				appearance: none;
+				-webkit-appearance: none;
+				padding-right: 2rem;
+				cursor: pointer;
+			}
+			.select-wrap select option {
+				background: #000;
+				color: var(--fg);
+			}
+			.select-caret {
+				position: absolute;
+				right: 0.4rem;
+				top: 50%;
+				transform: translateY(-50%);
+				color: var(--accent);
+				pointer-events: none;
+				font-size: 0.9rem;
+			}
+
+			/* ===== SUBMIT ===== */
+			.submit-row {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1.5rem;
+				margin-top: 3rem;
+			}
+			.btn-submit {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.9rem;
+				background: var(--accent);
+				color: #000;
+				border: 1px solid var(--accent);
+				padding: 1.25rem 2.5rem;
+				font: inherit;
+				font-size: 0.95rem;
+				font-weight: 700;
+				letter-spacing: 0.18em;
+				text-transform: uppercase;
+				cursor: pointer;
+				transition: all 0.25s ease;
+			}
+			.btn-submit:hover {
+				background: #fff;
+				border-color: #fff;
+				transform: translateY(-2px);
+			}
+			.btn-submit .arrow {
+				transition: transform 0.25s ease;
+			}
+			.btn-submit:hover .arrow {
+				transform: translateX(4px);
+			}
+
+			.note {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.65rem;
+				margin: 0;
+				font-size: 0.82rem;
+				letter-spacing: 0.06em;
+				color: var(--muted);
+			}
+			.dot {
+				width: 7px;
+				height: 7px;
+				border-radius: 50%;
+				background: var(--accent);
+				box-shadow: 0 0 0 4px rgba(212, 168, 44, 0.18);
+			}
+
+			@media (max-width: 720px) {
+				.hero {
+					padding: 4rem 0 3rem;
+				}
+				.form-section {
+					padding: 3rem 0 5rem;
+				}
+				.field {
+					padding: 1.25rem 0;
+				}
+				.submit-row {
+					margin-top: 2rem;
+				}
+				.btn-submit {
+					width: 100%;
+					justify-content: center;
+				}
+			}
+		</style>
+	</body>
+</html>
